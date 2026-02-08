@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mariage Madagascar - L'Annuaire des Prestataires</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABLES & RESET --- */
+        :root {
+            --primary-color: #556b2f; /* Vert olive élégant */
+            --accent-color: #d4af37; /* Or doré */
+            --text-dark: #333333;
+            --text-light: #f9f9f9;
+            --bg-light: #fdfdfd;
+            --card-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            --transition-speed: 0.3s;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* --- NAVIGATION (Mobile First) --- */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .logo span { color: var(--accent-color); }
+
+        /* Menu Hamburger */
+        .hamburger {
+            display: block;
+            cursor: pointer;
+            font-size: 1.8rem;
+            color: var(--text-dark);
+        }
+
+        .nav-links {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 0;
+            transform: translateY(-150%);
+            transition: transform 0.4s ease;
+            box-shadow: 0 10px 10px rgba(0,0,0,0.05);
+            display: flex;
+        }
+
+        .nav-links.active {
+            transform: translateY(0);
+        }
+
+        .nav-links li {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .nav-links a {
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--accent-color); }
+
+        .btn-pro {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        .btn-pro:hover { transform: scale(1.05); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 80vh; /* Hauteur adaptée mobile */
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1519225468359-3f4351d5ca2d?q=80&w=2070&auto=format&fit=crop'); /* Image Placeholder */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 1rem;
+            color: white;
+        }
+
+            /* --- HERO SECTION OPTIMISÉE --- */
+        .hero {
+            height: 90vh; /* Presque toute la hauteur de l'écran */
+            /* Remplacez l'URL ci-dessous par votre image finale */
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.3)), 
+                        url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2069&auto=format&fit=crop'); 
+            background-size: cover;
+            background-position: center center;
+            background-attachment: scroll; /* Garder scroll pour mobile (plus fluide) */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 1.5rem;
+            color: white;
+            position: relative;
+        }
+
+        /* Animation douce au chargement */
+        .hero-content h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1.2rem;
+            line-height: 1.2;
+            animation: fadeInDown 1.2s ease-out;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            animation: fadeInUp 1.4s ease-out;
+        }
+
+        /* Nouvel effet d'entrée pour le titre */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cta-button {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            transition: background 0.3s;
+        }
+
+        .cta-button:hover { background-color: #3e4f22; }
+
+        /* --- CATEGORIES SECTION --- */
+        .categories {
+            padding: 4rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p { color: #777; }
+
+        /* Grid System */
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr; /* Mobile par défaut */
+            gap: 2rem;
+        }
+
+        /* CARD STYLE */
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .card-img-wrapper {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .card-img-wrapper img {
+            transform: scale(1.1);
+        }
+
+        .card-content {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .card-icon {
+            background: var(--bg-light);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: -40px auto 10px; /* Chevauche l'image */
+            position: relative;
+            border: 3px solid white;
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+                /* --- SECTION PRO (Appel à l'action) --- */
+        .pro-section {
+            background-color: var(--primary-color); /* Fond vert olive */
+            color: white;
+            padding: 5rem 1rem;
+            text-align: center;
+            position: relative;
+            margin-top: 4rem;
+        }
+
+        .pro-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .pro-section h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: white; /* Force le blanc sur le fond vert */
+        }
+
+        .pro-section p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .btn-join-pro {
+            background-color: var(--accent-color); /* Bouton Or */
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-join-pro:hover {
+            background-color: white;
+            color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Petit badge "Business" */
+        .badge-pro {
+            background: rgba(255,255,255,0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+            margin-top: 3rem;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .copyright {
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            opacity: 0.7;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1rem;
+        }
+
+        /* --- ANIMATIONS KEYFRAMES --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- MEDIA QUERIES (DESKTOP) --- */
+        @media (min-width: 769px) {
+            .hamburger { display: none; }
+            
+            .nav-links {
+                position: static;
+                transform: none;
+                flex-direction: row;
+                background: transparent;
+                padding: 0;
+                box-shadow: none;
+                width: auto;
+            }
+
+            .nav-links li { margin: 0 1.5rem; }
+
+            .grid-container {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+
+            .hero h1 { font-size: 3.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">Mada<span>Wedding</span></div>
+            <div class="hamburger" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#">Accueil</a></li>
+                <li><a href="#">Prestataires</a></li>
+                <li><a href="#">Blog Mariage</a></li>
+                <li><a href="#">Contact</a></li>
+                <li><a href="#" class="btn-pro">Espace Pro</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Le Mariage de vos Rêves</h1>
+            <p>Trouvez les meilleurs prestataires à Madagascar : Lieux, Traiteurs, Déco, Photo...</p>
+            <a href="#categories" class="cta-button">Découvrir les services</a>
+        </div>
+    </section>
+
+    <section id="categories" class="categories">
+        <div class="section-title">
+            <h2>Nos Catégories</h2>
+            <p>Tout ce dont vous avez besoin pour un événement inoubliable</p>
+        </div>
+
+        <div class="grid-container">
+            
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=2098&auto=format&fit=crop" alt="Salle de réception">
+                </div>
+                <div class="card-icon"><i class="fas fa-place-of-worship"></i></div>
+                <div class="card-content">
+                    <h3>Lieux & Réception</h3>
+                    <p>Salles de fête, domaines, hôtels et espaces verts.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1555244162-803834f70033?q=80&w=2070&auto=format&fit=crop" alt="Traiteur Mariage">
+                </div>
+                <div class="card-icon"><i class="fas fa-utensils"></i></div>
+                <div class="card-content">
+                    <h3>Traiteur & Gâteaux</h3>
+                    <p>Buffets, menus servis, cocktails et pièces montées.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?q=80&w=2070&auto=format&fit=crop" alt="Photographe">
+                </div>
+                <div class="card-icon"><i class="fas fa-camera"></i></div>
+                <div class="card-content">
+                    <h3>Photo & Vidéo</h3>
+                    <p>Photographes, vidéastes, drones et photobooths.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1478146059778-26028b07395a?q=80&w=2092&auto=format&fit=crop" alt="Décoration Mariage">
+                </div>
+                <div class="card-icon"><i class="fas fa-holly-berry"></i></div>
+                <div class="card-content">
+                    <h3>Décoration & Fleurs</h3>
+                    <p>Scénographie, fleurs fraîches, nappages et lumières.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1594552072238-b8a33785b261?q=80&w=1974&auto=format&fit=crop" alt="Robe de mariée">
+                </div>
+                <div class="card-icon"><i class="fas fa-tshirt"></i></div>
+                <div class="card-content">
+                    <h3>Mode & Beauté</h3>
+                    <p>Robes, costumes, maquillage, coiffure et cortège.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=2070&auto=format&fit=crop" alt="Voiture Mariage">
+                </div>
+                <div class="card-icon"><i class="fas fa-car"></i></div>
+                <div class="card-content">
+                    <h3>Transport</h3>
+                    <p>Location de voitures de luxe, calèches et bus.</p>
+                </div>
+            </div>
+
+             <div class="card">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=2070&auto=format&fit=crop" alt="DJ Mariage">
+                </div>
+                <div class="card-icon"><i class="fas fa-music"></i></div>
+                <div class="card-content">
+                    <h3>Sono & Animation</h3>
+                    <p>DJ, orchestre, sonorisation, éclairage et animateurs.</p>
+                </div>
+            </div>
+
+             <div class="card">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1530023367847-a683933f4172?q=80&w=1974&auto=format&fit=crop" alt="Logistique">
+                </div>
+                <div class="card-icon"><i class="fas fa-chair"></i></div>
+                <div class="card-content">
+                    <h3>Logistique</h3>
+                    <p>Tables, chaises, couverts, tentes et personnel.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="pro-section">
+        <div class="pro-container">
+            <span class="badge-pro">Espace Professionnel</span>
+            <h2>Vous êtes prestataire de mariage ?</h2>
+            <p>
+                Rejoignez le 1er annuaire spécialisé à Madagascar. 
+                Augmentez votre visibilité auprès des futurs mariés et remplissez votre carnet de commandes.
+            </p>
+            <a href="#" class="btn-join-pro">
+                <i class="fas fa-plus-circle"></i> Inscrire mes services
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">MadaWedding</div>
+        <p>Connectez-vous avec les meilleurs professionnels du mariage à Madagascar.</p>
+        <div style="margin: 1.5rem 0;">
+            <a href="#" style="margin: 0 10px; font-size: 1.2rem;"><i class="fab fa-facebook"></i></a>
+            <a href="#" style="margin: 0 10px; font-size: 1.2rem;"><i class="fab fa-instagram"></i></a>
+            <a href="#" style="margin: 0 10px; font-size: 1.2rem;"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <div class="copyright">
+            &copy; 2024 MadaWedding. Tous droits réservés.<br>
+            <span style="font-size: 0.75rem; color: #aaa;">powered by @les affaires mdg</span>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
